@@ -1,0 +1,10 @@
+{
+  "environment": "STAGING",
+  "version": "1.0.0",
+  "release_id": "rel-20261213-110933-c120ba0",
+  "deployed_at": "2026-12-13T11:09:37Z",
+  "git_commit": "c120ba0",
+  "status": "STABLE",
+  "previous_release_id": "none",
+  "hosting_mode": "github_pages"
+}
