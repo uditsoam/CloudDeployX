@@ -1,10 +1,10 @@
 {
   "environment": "PROD",
   "version": "1.0.0",
-  "release_id": "rel-20261213-114637-c0b7afcc",
-  "deployed_at": "2026-12-13T11:46:44Z",
+  "release_id": "rel-20261213-120258-c0b7afcc",
+  "deployed_at": "2026-12-13T12:03:06Z",
   "git_commit": "c0b7afcc",
   "status": "STABLE",
-  "previous_release_id": "rel-20261213-114134-c120ba09",
+  "previous_release_id": "rel-20261213-114637-c0b7afcc",
   "hosting_mode": "github_pages"
 }
