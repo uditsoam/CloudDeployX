@@ -12,8 +12,8 @@ locals {
   target_branch = lookup(local.branch_map, var.environment, var.environment)
 
   allowed_subjects = [
-    "repo:${var.github_org}/${var.github_repo}:ref:refs/heads/${local.target_branch}",
-    "repo:${var.github_org}/${var.github_repo}:environment:${var.environment}"
+    "repo:${var.github_org}@174895358/${var.github_repo}@1494924716:ref:refs/heads/${local.target_branch}",
+    "repo:${var.github_org}@174895358/${var.github_repo}@1494924716:environment:${var.environment}"
   ]
 }
 
