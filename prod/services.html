@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CloudDeployX Services — Cloud Security, DevSecOps CI/CD, Terraform Automation, and Intelligent Rollback.">
+  <title>Services | CloudDeployX</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body data-env="LOCAL">
+  <div class="env-banner" role="status" aria-live="polite">
+    <div class="container env-banner-inner">
+      <div class="env-pill">
+        <span class="env-dot" aria-hidden="true"></span>
+        <span data-meta="banner-label">LOCAL PREVIEW — Run scripts/deploy.ps1 to publish to AWS</span>
+      </div>
+      <div class="env-meta-strip">
+        <span>ENV: <strong data-meta="env">LOCAL</strong></span>
+        <span>VER: <strong data-meta="version">1.0.0</strong></span>
+        <span>RELEASE: <strong data-meta="release-id">local-preview</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <img src="./assets/logo.svg" alt="CloudDeployX Logo">
+        <div>CloudDeploy<span>X</span></div>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./about.html">About Us</a></li>
+        <li><a class="active" href="./services.html">Services</a></li>
+        <li><a href="./contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom: 1.5rem;">
+      <div class="container">
+        <div class="eyebrow">Capabilities Catalog</div>
+        <h1>Cloud Security, DevOps &amp; <span class="gradient-text">Infrastructure Automation</span></h1>
+        <p class="lead" style="max-width: 760px;">
+          Filter our core engineering pillars below to inspect how CloudDeployX protects workloads and automates multi-environment delivery.
+        </p>
+
+        <div class="filter-bar" role="group" aria-label="Filter services">
+          <button class="filter-btn active" type="button" data-filter="all">All Capabilities</button>
+          <button class="filter-btn" type="button" data-filter="security">Cloud Security</button>
+          <button class="filter-btn" type="button" data-filter="devops">DevOps &amp; CI/CD</button>
+          <button class="filter-btn" type="button" data-filter="automation">Infrastructure Automation</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0.5rem;">
+      <div class="container card-grid">
+        <article class="card reveal" data-category="security">
+          <div class="card-icon">OAC</div>
+          <h3>Zero-Trust S3 &amp; Edge Security</h3>
+          <p>Enforces S3 Block Public Access, SSE-S3 encryption, TLS 1.2+ CloudFront delivery, and strict security response headers (HSTS, CSP, X-Frame-Options).</p>
+          <div class="tag-list">
+            <span class="tag">CloudFront OAC</span>
+            <span class="tag">HTTPS Redirect</span>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="security">
+          <div class="card-icon">IAM</div>
+          <h3>GitHub OIDC &amp; Least Privilege</h3>
+          <p>Eliminates static AWS IAM user keys in CI/CD by federating GitHub Actions OIDC tokens restricted by repository, branch, and environment.</p>
+          <div class="tag-list">
+            <span class="tag">STS AssumeRole</span>
+            <span class="tag">Zero Secrets</span>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="devops">
+          <div class="card-icon">CI</div>
+          <h3>Multi-Stage Release Pipelines</h3>
+          <p>Automated branch promotion from <code>dev</code> to <code>release</code> (STAGING) and <code>main</code> (PROD) with manual approval gates.</p>
+          <div class="tag-list">
+            <span class="tag">GitHub Actions</span>
+            <span class="tag">Concurrency Lock</span>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="devops">
+          <div class="card-icon">RBK</div>
+          <h3>Self-Healing Rollback Engine</h3>
+          <p>Post-deployment probes inspect HTTPS endpoints, HTML signatures, CSS/JS assets, and direct-S3 denial—triggering automatic restoration on failure.</p>
+          <div class="tag-list">
+            <span class="tag">Auto-Recovery</span>
+            <span class="tag">Release Ledger</span>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="automation">
+          <div class="card-icon">TF</div>
+          <h3>Terraform Remote State &amp; Locking</h3>
+          <p>Bootstrapped S3 state backend with versioning, AES256 encryption, native S3 lockfiles (<code>use_lockfile</code>), and isolated state keys per environment.</p>
+          <div class="tag-list">
+            <span class="tag">Terraform 1.15</span>
+            <span class="tag">use_lockfile</span>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="automation">
+          <div class="card-icon">MON</div>
+          <h3>CloudWatch Observability &amp; Checkov</h3>
+          <p>Automated Checkov compliance scanning before applies plus CloudWatch alarms tracking CloudFront 5xx error rates and health anomalies.</p>
+          <div class="tag-list">
+            <span class="tag">Checkov</span>
+            <span class="tag">CloudWatch</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>CloudDeployX Security Systems</strong> &bull; Active Env: <span data-meta="env">LOCAL</span> &bull; Release: <span data-meta="release-id">local-preview</span> &bull; <span data-meta="hosting-mode">Local Static Preview</span>
+      </div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./about.html">About</a>
+        <a href="./services.html">Services</a>
+        <a href="./contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
