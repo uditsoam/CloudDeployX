@@ -1,0 +1,10 @@
+{
+  "environment": "DEV",
+  "version": "1.0.0",
+  "release_id": "rel-20261213-110844-c120ba0",
+  "deployed_at": "2026-12-13T11:08:47Z",
+  "git_commit": "c120ba0",
+  "status": "STABLE",
+  "previous_release_id": "none",
+  "hosting_mode": "github_pages"
+}

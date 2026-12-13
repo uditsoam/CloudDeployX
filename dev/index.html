@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CloudDeployX — Cloud Security, DevSecOps Automation, and Intelligent Multi-Environment Rollback Platform on AWS.">
+  <title>CloudDeployX | Cloud Security &amp; Intelligent Deployment Platform</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body data-env="LOCAL">
+  <div class="env-banner" role="status" aria-live="polite">
+    <div class="container env-banner-inner">
+      <div class="env-pill">
+        <span class="env-dot" aria-hidden="true"></span>
+        <span data-meta="banner-label">LOCAL PREVIEW — Run scripts/deploy.ps1 to publish to AWS</span>
+      </div>
+      <div class="env-meta-strip">
+        <span>ENV: <strong data-meta="env">LOCAL</strong></span>
+        <span>VER: <strong data-meta="version">1.0.0</strong></span>
+        <span>RELEASE: <strong data-meta="release-id">local-preview</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <img src="./assets/logo.svg" alt="CloudDeployX Logo">
+        <div>CloudDeploy<span>X</span></div>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links">
+        <li><a class="active" href="./index.html">Home</a></li>
+        <li><a href="./about.html">About Us</a></li>
+        <li><a href="./services.html">Services</a></li>
+        <li><a href="./contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Zero-Trust Edge Delivery &bull; AWS OAC &bull; GitHub OIDC</div>
+          <h1>Resilient Cloud Security &amp; <span class="gradient-text">Self-Healing Deployments</span></h1>
+          <p class="lead">
+            CloudDeployX engineers hardened AWS infrastructure with Terraform, short-lived OIDC federation,
+            private S3 origins, and rule-based automated rollback across DEV, STAGING, and PROD.
+          </p>
+          <div class="cta-group">
+            <a class="btn btn-primary" href="./services.html">Explore Security Stack</a>
+            <a class="btn btn-secondary" href="./about.html">View Architecture</a>
+          </div>
+        </div>
+
+        <aside class="telemetry-card" aria-label="Live Deployment Telemetry">
+          <div class="terminal-header">
+            <div class="terminal-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span>release-info.json :: live telemetry</span>
+          </div>
+          <div class="telemetry-grid">
+            <div class="telemetry-item">
+              <span class="telemetry-label">Environment</span>
+              <span class="telemetry-value" data-meta="env">LOCAL</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">App Version</span>
+              <span class="telemetry-value" data-meta="version">1.0.0</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">Release ID</span>
+              <span class="telemetry-value" data-meta="release-id">local-preview</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">Git Commit</span>
+              <span class="telemetry-value" data-meta="commit">local-working-tree</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">Deployed At (UTC)</span>
+              <span class="telemetry-value" data-meta="timestamp">Not deployed to AWS yet</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">Status / Previous</span>
+              <span class="telemetry-value"><span data-meta="status">PREVIEW</span> / <span data-meta="prev-release">none</span></span>
+            </div>
+            <div class="telemetry-item" style="grid-column: 1 / -1;">
+              <span class="telemetry-label">Delivery Mode</span>
+              <span class="telemetry-value" data-meta="hosting-mode">Local Static Preview</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Enterprise-Grade Defense Across Every Release</h2>
+          <p>Built exclusively with AWS-native security controls and Infrastructure as Code—no exposed buckets, no long-lived CI keys.</p>
+        </div>
+        <div class="card-grid">
+          <article class="card reveal">
+            <div class="card-icon">01</div>
+            <h3>Private S3 + CloudFront OAC</h3>
+            <p>All S3 origins block public access completely. Only Amazon CloudFront can read static assets using SigV4 Origin Access Control.</p>
+            <div class="tag-list">
+              <span class="tag">BlockPublicAccess</span>
+              <span class="tag">SSE-S3</span>
+              <span class="tag">HTTPS-Only</span>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon">02</div>
+            <h3>Keyless GitHub OIDC CI/CD</h3>
+            <p>GitHub Actions workflows request short-lived STS tokens scoped to exact branches and environments—zero static AWS keys stored.</p>
+            <div class="tag-list">
+              <span class="tag">OIDC Trust</span>
+              <span class="tag">Least Privilege</span>
+              <span class="tag">Checkov Gated</span>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon">03</div>
+            <h3>Automated Failure Rollback</h3>
+            <p>Every deployment validates HTTP status, asset availability, and release metadata. Any verification error restores the last stable release.</p>
+            <div class="tag-list">
+              <span class="tag">Health Checks</span>
+              <span class="tag">Release Snapshots</span>
+              <span class="tag">Zero-Downtime</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="sim-panel reveal">
+          <h2>Interactive Deployment &amp; Rollback Simulator</h2>
+          <p class="lead" style="margin-bottom: 1rem;">
+            Preview how the CloudDeployX automation engine reacts to healthy releases versus failed health checks.
+          </p>
+          <div class="cta-group">
+            <button id="sim-healthy" class="btn btn-primary" type="button">Simulate Healthy Deploy</button>
+            <button id="sim-failure" class="btn btn-secondary" type="button">Simulate Broken Deploy + Auto-Rollback</button>
+          </div>
+          <div class="sim-steps">
+            <div class="sim-step"><strong>1. Snapshot</strong><br>Archive immutable release bundle</div>
+            <div class="sim-step"><strong>2. Publish</strong><br>Sync S3 live prefix &amp; invalidate CDN</div>
+            <div class="sim-step"><strong>3. Verify</strong><br>Check HTTPS, assets &amp; release ID</div>
+            <div class="sim-step"><strong>4. Decision</strong><br>Promote STABLE or restore previous</div>
+          </div>
+          <pre id="sim-log" class="sim-log">Click a simulation button above to inspect the CloudDeployX decision pipeline...</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container card-grid-2 reveal">
+        <div class="card">
+          <h3>Multi-Environment Isolation</h3>
+          <p>
+            <strong>DEV</strong>, <strong>STAGING</strong>, and <strong>PROD</strong> run on isolated S3 buckets,
+            CloudFront distributions, IAM roles, CloudWatch alarms, and Terraform remote state keys.
+          </p>
+        </div>
+        <div class="card">
+          <h3>CloudFront Security Topology</h3>
+          <img src="./assets/cyber-topology.svg" alt="CloudDeployX OIDC, CloudFront OAC, and Private S3 Topology" style="margin-top: 0.75rem; border-radius: 10px;">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>CloudDeployX Security Systems</strong> &bull; Active Env: <span data-meta="env">LOCAL</span> &bull; Release: <span data-meta="release-id">local-preview</span> &bull; <span data-meta="hosting-mode">Local Static Preview</span>
+      </div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./about.html">About</a>
+        <a href="./services.html">Services</a>
+        <a href="./contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
