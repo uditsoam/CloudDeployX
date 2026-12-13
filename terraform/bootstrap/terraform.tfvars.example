@@ -1,0 +1,4 @@
+project_name               = "clouddeployx"
+aws_region                 = "ap-south-1"
+aws_profile                = "clouddeployx"
+create_github_oidc_provider = true

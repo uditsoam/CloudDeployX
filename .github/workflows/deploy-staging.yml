@@ -1,0 +1,67 @@
+name: Deploy STAGING (GitHub OIDC + Pages Fallback)
+
+on:
+  push:
+    branches:
+      - release
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release semantic version"
+        required: false
+        default: "1.0.0"
+
+concurrency:
+  group: clouddeployx-deploy-staging
+  cancel-in-progress: false
+
+permissions:
+  id-token: write
+  contents: write
+
+jobs:
+  deploy-staging:
+    name: Deploy & Verify STAGING
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run website and automation tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run Checkov security gate
+        run: |
+          pip install --no-cache-dir checkov>=3.2.0
+          checkov --config-file .checkov.yml -d terraform
+
+      - name: Authenticate to AWS via GitHub OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.STAGING_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'ap-south-1' }}
+
+      - name: Deploy to STAGING (Private S3 + Active Hosting Mode)
+        run: |
+          MODE="${{ vars.HOSTING_MODE || 'github_pages' }}"
+          SITE_URL="${{ vars.STAGING_WEBSITE_URL }}"
+          if [ "$MODE" = "github_pages" ] && [ -z "$SITE_URL" ]; then
+            OWNER_LOWER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+            SITE_URL="https://${OWNER_LOWER}.github.io/${{ github.event.repository.name }}/staging/"
+          fi
+          python automation/deploy.py \
+            --env staging \
+            --hosting-mode "$MODE" \
+            --website-url "$SITE_URL" \
+            --version "${{ github.event.inputs.version || '1.0.0' }}" \
+            --profile "" \
+            --region "${{ vars.AWS_REGION || 'ap-south-1' }}" \
+            --bucket "${{ vars.STAGING_S3_BUCKET }}" \
+            --distribution-id "${{ vars.STAGING_CF_DIST_ID }}" \
+            --domain "${{ vars.STAGING_CF_DOMAIN }}"

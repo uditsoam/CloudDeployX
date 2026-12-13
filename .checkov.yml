@@ -1,0 +1,79 @@
+# ==============================================================================
+# CloudDeployX - Checkov Security Scanner Configuration
+# ==============================================================================
+# Critical controls (S3 Block Public Access, Encryption, Versioning, CloudFront
+# OAC, HTTPS Enforcement, Least-Privilege IAM) remain STRICTLY ENFORCED.
+#
+# Only cost-prohibitive enterprise add-ons for an educational single-region
+# static website are skipped below, with full justification in docs/SECURITY.md.
+# ==============================================================================
+
+directory:
+  - terraform
+
+framework:
+  - terraform
+
+compact: true
+quiet: false
+
+skip-check:
+  # CKV_AWS_145: Require KMS CMK instead of SSE-S3 (AES256).
+  # Justification: SSE-S3 (AES256) is enforced via CKV_AWS_19. KMS CMKs incur
+  # $1/month per key plus API charges, which is unnecessary for public static assets
+  # and educational Terraform state.
+  - CKV_AWS_145
+
+  # CKV_AWS_144: Require S3 cross-region replication.
+  # Justification: Educational single-region architecture in ap-south-1.
+  # CRR doubles S3 storage and replication transfer costs.
+  - CKV_AWS_144
+
+  # CKV2_AWS_62: Require S3 event notifications on every bucket.
+  # Justification: Deployments and health checks are actively tracked by the
+  # CloudDeployX automation engine and CloudWatch alarms; S3 event notifications
+  # are not required for static website assets.
+  - CKV2_AWS_62
+
+  # CKV_AWS_18: Require S3 access logging on every bucket.
+  # Justification: Website delivery is routed exclusively through CloudFront
+  # with OAC; S3 direct access is blocked. Optional access logging can be enabled
+  # via module variable when needed without incurring extra bucket overhead in labs.
+  - CKV_AWS_18
+
+  # CKV_AWS_68 / CKV2_AWS_47: Require AWS WAFv2 Web ACL on CloudFront.
+  # Justification: AWS WAFv2 incurs a fixed monthly fee (~$5+/month per WebACL
+  # plus rule and request charges). Documented as an optional production hardening
+  # enhancement in docs/SECURITY.md.
+  - CKV_AWS_68
+  - CKV2_AWS_47
+
+  # CKV_AWS_310: Require CloudFront origin failover (origin group).
+  # Justification: Single S3 origin with S3 versioning and CloudDeployX automated
+  # rollback satisfies availability requirements without duplicating buckets.
+  - CKV_AWS_310
+
+  # CKV_AWS_86: Require CloudFront access logging to a dedicated log bucket.
+  # Justification: CloudWatch distribution metrics (4xx/5xx/Requests) are enabled;
+  # raw CloudFront standard log storage is kept optional to minimize S3 costs.
+  - CKV_AWS_86
+
+  # CKV2_AWS_42: Require custom SSL certificate on CloudFront.
+  # Justification: Uses the default *.cloudfront.net TLS certificate (no paid
+  # Route 53 domain required); optional ACM support is provided via variables.
+  - CKV2_AWS_42
+
+  # CKV_AWS_174: Require TLSv1.2_2021 minimum_protocol_version on CloudFront.
+  # Justification: Terraform AWS provider only permits TLSv1.2_2021 when an ACM
+  # custom certificate is attached; default *.cloudfront.net cert sets TLSv1.
+  # Custom ACM variables automatically upgrade this to TLSv1.2_2021.
+  - CKV_AWS_174
+
+  # CKV_AWS_374: Require CloudFront geo-restriction allow/block list.
+  # Justification: Website is a public cybersecurity showcase accessible globally.
+  - CKV_AWS_374
+
+  # CKV_AWS_158: Require KMS CMK on CloudWatch Log Group.
+  # Justification: CloudWatch Logs encrypts at rest by default with AWS-managed
+  # AES-256; avoids $1/month/key KMS CMK cost in educational environments.
+  - CKV_AWS_158

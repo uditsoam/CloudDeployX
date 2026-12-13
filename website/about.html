@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About CloudDeployX — Our cloud security mission, multi-environment architecture, and automated rollback philosophy.">
+  <title>About Us | CloudDeployX</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body data-env="LOCAL">
+  <div class="env-banner" role="status" aria-live="polite">
+    <div class="container env-banner-inner">
+      <div class="env-pill">
+        <span class="env-dot" aria-hidden="true"></span>
+        <span data-meta="banner-label">LOCAL PREVIEW — Run scripts/deploy.ps1 to publish to AWS</span>
+      </div>
+      <div class="env-meta-strip">
+        <span>ENV: <strong data-meta="env">LOCAL</strong></span>
+        <span>VER: <strong data-meta="version">1.0.0</strong></span>
+        <span>RELEASE: <strong data-meta="release-id">local-preview</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <img src="./assets/logo.svg" alt="CloudDeployX Logo">
+        <div>CloudDeploy<span>X</span></div>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="./index.html">Home</a></li>
+        <li><a class="active" href="./about.html">About Us</a></li>
+        <li><a href="./services.html">Services</a></li>
+        <li><a href="./contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom: 2rem;">
+      <div class="container">
+        <div class="eyebrow">Mission &amp; Engineering Philosophy</div>
+        <h1>Security by Design, <span class="gradient-text">Recovery by Automation</span></h1>
+        <p class="lead" style="max-width: 780px;">
+          CloudDeployX bridges cloud security engineering and automated release delivery. Instead of treating
+          compliance checks and rollback drills as afterthoughts, every commit passes through reproducible Terraform modules,
+          policy-as-code scanning, and deterministic health verification.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 1rem;">
+      <div class="container card-grid">
+        <article class="card reveal">
+          <div class="card-icon">IAC</div>
+          <h3>Modular Terraform Foundation</h3>
+          <p>
+            Dedicated reusable modules for S3, CloudFront, IAM OIDC, CloudWatch monitoring, and security policies
+            ensure DEV, STAGING, and PROD share identical hardened blueprints.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">SEC</div>
+          <h3>Shift-Left Compliance</h3>
+          <p>
+            Checkov validates encryption, public access blocks, OAC bindings, and IAM least privilege before any
+            infrastructure change reaches AWS.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">REL</div>
+          <h3>Deterministic Rollback</h3>
+          <p>
+            Unlike basic file overwrites, CloudDeployX maintains versioned release snapshots and explicit
+            metadata in private S3 prefixes for instant restoration.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container card-grid-2 reveal">
+        <div class="card">
+          <h3>Active Environment Telemetry</h3>
+          <p>Every deployed site dynamically reads its environment manifest without exposing internal AWS account secrets.</p>
+          <div class="telemetry-grid" style="margin-top: 1rem;">
+            <div class="telemetry-item">
+              <span class="telemetry-label">Environment</span>
+              <span class="telemetry-value" data-meta="env">LOCAL</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">Release ID</span>
+              <span class="telemetry-value" data-meta="release-id">local-preview</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">Commit SHA</span>
+              <span class="telemetry-value" data-meta="commit">local-working-tree</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">Previous Stable</span>
+              <span class="telemetry-value" data-meta="prev-release">none</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Reference Architecture Topology</h3>
+          <img src="./assets/cyber-topology.svg" alt="CloudDeployX Reference Architecture" style="margin-top: 0.75rem; border-radius: 10px;">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>CloudDeployX Security Systems</strong> &bull; Active Env: <span data-meta="env">LOCAL</span> &bull; Release: <span data-meta="release-id">local-preview</span> &bull; <span data-meta="hosting-mode">Local Static Preview</span>
+      </div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./about.html">About</a>
+        <a href="./services.html">Services</a>
+        <a href="./contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>

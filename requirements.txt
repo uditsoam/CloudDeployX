@@ -1,0 +1,16 @@
+# ==============================================================================
+# CloudDeployX - Python Dependencies
+# ==============================================================================
+# Core automation scripts use Python 3.12 standard library only (urllib, json,
+# subprocess, pathlib, datetime, hashlib) so local deployments work out of the
+# box without heavy third-party packages.
+#
+# Install optional security/validation tools inside a virtual environment (.venv):
+#   python -m venv .venv
+#   .\.venv\Scripts\Activate.ps1
+#   pip install -r requirements.txt
+# ==============================================================================
+
+checkov>=3.2.0
+PyYAML>=6.0.1
+pytest>=8.0.0

@@ -1,0 +1,109 @@
+name: Manual Environment Rollback (GitHub OIDC)
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment to roll back"
+        required: true
+        type: choice
+        options:
+          - dev
+          - staging
+          - prod
+      target_release:
+        description: "Specific release ID (leave blank to restore latest previous STABLE release)"
+        required: false
+        default: ""
+      confirm_rollback:
+        description: "Type 'ROLLBACK' to authorize restoration"
+        required: true
+        default: ""
+
+concurrency:
+  group: clouddeployx-rollback-${{ github.event.inputs.environment }}
+  cancel-in-progress: false
+
+permissions:
+  id-token: write
+  contents: write
+
+jobs:
+  rollback:
+    name: Rollback ${{ github.event.inputs.environment }}
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.environment }}
+    steps:
+      - name: Verify rollback confirmation
+        run: |
+          if [ "${{ github.event.inputs.confirm_rollback }}" != "ROLLBACK" ]; then
+            echo "Aborting: confirm_rollback must be 'ROLLBACK'."
+            exit 1
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Resolve environment variables
+        id: envvars
+        run: |
+          MODE="${{ vars.HOSTING_MODE || 'github_pages' }}"
+          OWNER_LOWER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          ENV_NAME="${{ github.event.inputs.environment }}"
+          echo "mode=${MODE}" >> "$GITHUB_OUTPUT"
+          case "$ENV_NAME" in
+            dev)
+              echo "role_arn=${{ vars.DEV_ROLE_ARN }}" >> "$GITHUB_OUTPUT"
+              echo "bucket=${{ vars.DEV_S3_BUCKET }}" >> "$GITHUB_OUTPUT"
+              echo "dist_id=${{ vars.DEV_CF_DIST_ID }}" >> "$GITHUB_OUTPUT"
+              echo "domain=${{ vars.DEV_CF_DOMAIN }}" >> "$GITHUB_OUTPUT"
+              echo "site_url=${{ vars.DEV_WEBSITE_URL }}" >> "$GITHUB_OUTPUT"
+              ;;
+            staging)
+              echo "role_arn=${{ vars.STAGING_ROLE_ARN }}" >> "$GITHUB_OUTPUT"
+              echo "bucket=${{ vars.STAGING_S3_BUCKET }}" >> "$GITHUB_OUTPUT"
+              echo "dist_id=${{ vars.STAGING_CF_DIST_ID }}" >> "$GITHUB_OUTPUT"
+              echo "domain=${{ vars.STAGING_CF_DOMAIN }}" >> "$GITHUB_OUTPUT"
+              echo "site_url=${{ vars.STAGING_WEBSITE_URL }}" >> "$GITHUB_OUTPUT"
+              ;;
+            prod)
+              echo "role_arn=${{ vars.PROD_ROLE_ARN }}" >> "$GITHUB_OUTPUT"
+              echo "bucket=${{ vars.PROD_S3_BUCKET }}" >> "$GITHUB_OUTPUT"
+              echo "dist_id=${{ vars.PROD_CF_DIST_ID }}" >> "$GITHUB_OUTPUT"
+              echo "domain=${{ vars.PROD_CF_DOMAIN }}" >> "$GITHUB_OUTPUT"
+              echo "site_url=${{ vars.PROD_WEBSITE_URL }}" >> "$GITHUB_OUTPUT"
+              ;;
+          esac
+
+      - name: Authenticate to AWS via GitHub OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ steps.envvars.outputs.role_arn }}
+          aws-region: ${{ vars.AWS_REGION || 'ap-south-1' }}
+
+      - name: Execute rollback and republish
+        run: |
+          EXTRA_ARGS=""
+          if [ -n "${{ github.event.inputs.target_release }}" ]; then
+            EXTRA_ARGS="--target-release ${{ github.event.inputs.target_release }}"
+          fi
+          SITE_URL="${{ steps.envvars.outputs.site_url }}"
+          if [ "${{ steps.envvars.outputs.mode }}" = "github_pages" ] && [ -z "$SITE_URL" ]; then
+            OWNER_LOWER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+            SITE_URL="https://${OWNER_LOWER}.github.io/${{ github.event.repository.name }}/${{ github.event.inputs.environment }}/"
+          fi
+          python automation/rollback.py \
+            --env "${{ github.event.inputs.environment }}" \
+            --hosting-mode "${{ steps.envvars.outputs.mode }}" \
+            --website-url "$SITE_URL" \
+            --profile "" \
+            --region "${{ vars.AWS_REGION || 'ap-south-1' }}" \
+            --bucket "${{ steps.envvars.outputs.bucket }}" \
+            --distribution-id "${{ steps.envvars.outputs.dist_id }}" \
+            --domain "${{ steps.envvars.outputs.domain }}" \
+            $EXTRA_ARGS

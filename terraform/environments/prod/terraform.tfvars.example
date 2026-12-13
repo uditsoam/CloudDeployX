@@ -1,0 +1,18 @@
+project_name = "clouddeployx"
+environment  = "prod"
+hosting_mode = "github_pages"
+aws_region   = "ap-south-1"
+aws_profile  = "clouddeployx"
+
+force_destroy                     = false
+noncurrent_version_retention_days = 90
+default_ttl                       = 3600
+max_ttl                           = 86400
+
+# Replace with your actual GitHub username/org before enabling GitHub Actions OIDC
+enable_github_oidc = true
+github_org         = "your-github-username"
+github_repo        = "CloudDeployX"
+
+alert_email         = ""
+enable_budget_alert = false

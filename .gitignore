@@ -1,0 +1,59 @@
+# ==============================================================================
+# CloudDeployX - Git Ignore Rules
+# Protects Terraform state, AWS credentials, local overrides, and venvs.
+# ==============================================================================
+
+# Terraform state & local working files
+**/.terraform/
+**/.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfplan.json
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Generated backend configs & local secret variable files
+**/backend-config.hcl
+**/terraform.tfvars
+!**/*.tfvars.example
+
+# AWS & Secrets
+.aws/
+*.pem
+*.key
+*.crt
+*credentials*
+!.github/
+!docs/
+.env
+.env.*
+
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Deployment runtime logs, temporary pages staging & local release artifacts
+logs/
+*.log
+*.bak
+.deployx-lock*
+_pages_out/
+website/release-info.json
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

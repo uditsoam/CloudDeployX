@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact CloudDeployX — Static inquiry composer and security architecture channels.">
+  <title>Contact | CloudDeployX</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body data-env="LOCAL">
+  <div class="env-banner" role="status" aria-live="polite">
+    <div class="container env-banner-inner">
+      <div class="env-pill">
+        <span class="env-dot" aria-hidden="true"></span>
+        <span data-meta="banner-label">LOCAL PREVIEW — Run scripts/deploy.ps1 to publish to AWS</span>
+      </div>
+      <div class="env-meta-strip">
+        <span>ENV: <strong data-meta="env">LOCAL</strong></span>
+        <span>VER: <strong data-meta="version">1.0.0</strong></span>
+        <span>RELEASE: <strong data-meta="release-id">local-preview</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <img src="./assets/logo.svg" alt="CloudDeployX Logo">
+        <div>CloudDeploy<span>X</span></div>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./about.html">About Us</a></li>
+        <li><a href="./services.html">Services</a></li>
+        <li><a class="active" href="./contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom: 1.5rem;">
+      <div class="container">
+        <div class="eyebrow">Architecture &amp; Security Desk</div>
+        <h1>Connect With <span class="gradient-text">CloudDeployX</span></h1>
+        <p class="lead" style="max-width: 740px;">
+          Prepare a security architecture inquiry using the static client-side composer below.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0.5rem;">
+      <div class="container card-grid-2">
+        <div class="card">
+          <div class="notice-box">
+            <strong>Static Edge Transparency:</strong> This website is hosted purely on private AWS S3 and CloudFront with zero backend server or database. Submitting prepares a local <code>mailto:</code> draft or copies the message to your clipboard.
+          </div>
+
+          <form id="static-inquiry-form" class="form-grid">
+            <div class="field">
+              <label for="inq-name">Your Name</label>
+              <input id="inq-name" type="text" placeholder="e.g., Aarav Sharma" required>
+            </div>
+            <div class="field">
+              <label for="inq-org">Organization / Team</label>
+              <input id="inq-org" type="text" placeholder="e.g., FinSec Engineering">
+            </div>
+            <div class="field">
+              <label for="inq-topic">Topic</label>
+              <select id="inq-topic">
+                <option value="Cloud Security Architecture">Cloud Security Architecture (S3 + CloudFront OAC)</option>
+                <option value="GitHub OIDC Federation">GitHub Actions OIDC &amp; Least-Privilege IAM</option>
+                <option value="Automated Rollback Engine">Automated Health Checks &amp; Rollback</option>
+                <option value="Terraform Multi-Env">Terraform Multi-Environment Setup</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inq-message">Details</label>
+              <textarea id="inq-message" rows="4" placeholder="Describe your deployment environment or security objective..." required></textarea>
+            </div>
+            <div class="cta-group">
+              <button class="btn btn-primary" type="submit">Open Email Client</button>
+              <button id="copy-inquiry-btn" class="btn btn-secondary" type="button">Copy Inquiry Text</button>
+            </div>
+            <p id="inquiry-status" style="color: var(--accent-cyan); font-size: 0.9rem; margin: 0;"></p>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Verified Security Channels</h3>
+          <p>Use these documented operational channels when reviewing or auditing CloudDeployX deployments.</p>
+          <div class="telemetry-grid" style="margin-top: 1.2rem;">
+            <div class="telemetry-item">
+              <span class="telemetry-label">Primary Region</span>
+              <span class="telemetry-value">ap-south-1 (Mumbai)</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">Edge Network</span>
+              <span class="telemetry-value">Amazon CloudFront</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">Security Contact</span>
+              <span class="telemetry-value">security@clouddeployx.example</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">Active Release</span>
+              <span class="telemetry-value" data-meta="release-id">local-preview</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>CloudDeployX Security Systems</strong> &bull; Active Env: <span data-meta="env">LOCAL</span> &bull; Release: <span data-meta="release-id">local-preview</span> &bull; <span data-meta="hosting-mode">Local Static Preview</span>
+      </div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./about.html">About</a>
+        <a href="./services.html">Services</a>
+        <a href="./contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>

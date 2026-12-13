@@ -1,0 +1,67 @@
+name: Terraform & Security Validation
+
+on:
+  push:
+    branches:
+      - dev
+      - release
+      - main
+  pull_request:
+    branches:
+      - dev
+      - release
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  website-and-automation-tests:
+    name: Website & Automation Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit and website hygiene tests
+        run: python -m unittest discover -s tests -v
+
+  terraform-validate-and-checkov:
+    name: Terraform Format, Validate & Checkov Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.15.5"
+
+      - name: Check Terraform formatting
+        run: terraform fmt -check -recursive terraform
+
+      - name: Validate bootstrap and all environment stacks
+        run: |
+          for dir in terraform/bootstrap terraform/environments/dev terraform/environments/staging terraform/environments/prod; do
+            echo "=== Validating $dir ==="
+            terraform -chdir="$dir" init -backend=false
+            terraform -chdir="$dir" validate
+          done
+
+      - name: Set up Python 3.12 for Checkov
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Checkov
+        run: pip install --no-cache-dir checkov>=3.2.0
+
+      - name: Run Checkov security scan
+        run: checkov --config-file .checkov.yml -d terraform

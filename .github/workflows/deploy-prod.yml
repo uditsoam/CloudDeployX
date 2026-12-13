@@ -1,0 +1,100 @@
+name: Deploy PROD (GitHub OIDC + Approval Gate)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Production release semantic version"
+        required: true
+        default: "1.0.0"
+      confirm_prod:
+        description: "Type 'DEPLOY PROD' to confirm manual production deployment"
+        required: true
+        default: ""
+
+concurrency:
+  group: clouddeployx-deploy-prod
+  cancel-in-progress: false
+
+permissions:
+  id-token: write
+  contents: write
+
+jobs:
+  security-and-validation-gate:
+    name: Pre-Production Security & Validation Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate manual dispatch confirmation if triggered manually
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          if [ "${{ github.event.inputs.confirm_prod }}" != "DEPLOY PROD" ]; then
+            echo "Confirmation input must equal 'DEPLOY PROD'."
+            exit 1
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run website and automation tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.15.5"
+
+      - name: Run Terraform validation & Checkov scan
+        run: |
+          terraform fmt -check -recursive terraform
+          terraform -chdir=terraform/environments/prod init -backend=false
+          terraform -chdir=terraform/environments/prod validate
+          pip install --no-cache-dir checkov>=3.2.0
+          checkov --config-file .checkov.yml -d terraform
+
+  deploy-prod:
+    name: Deploy & Verify PROD
+    needs: security-and-validation-gate
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Authenticate to AWS via GitHub OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.PROD_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'ap-south-1' }}
+
+      - name: Deploy to PROD (Private S3 + Active Hosting Mode)
+        run: |
+          MODE="${{ vars.HOSTING_MODE || 'github_pages' }}"
+          SITE_URL="${{ vars.PROD_WEBSITE_URL }}"
+          if [ "$MODE" = "github_pages" ] && [ -z "$SITE_URL" ]; then
+            OWNER_LOWER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+            SITE_URL="https://${OWNER_LOWER}.github.io/${{ github.event.repository.name }}/prod/"
+          fi
+          python automation/deploy.py \
+            --env prod \
+            --hosting-mode "$MODE" \
+            --website-url "$SITE_URL" \
+            --version "${{ github.event.inputs.version || '1.0.0' }}" \
+            --profile "" \
+            --region "${{ vars.AWS_REGION || 'ap-south-1' }}" \
+            --bucket "${{ vars.PROD_S3_BUCKET }}" \
+            --distribution-id "${{ vars.PROD_CF_DIST_ID }}" \
+            --domain "${{ vars.PROD_CF_DOMAIN }}"
