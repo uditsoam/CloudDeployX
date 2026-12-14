@@ -1,10 +1,10 @@
 {
   "environment": "DEV",
-  "version": "1.0.1-broken",
-  "release_id": "rel-20261214-092035-c0b7afc",
-  "deployed_at": "2026-12-14T09:20:59Z",
-  "git_commit": "c0b7afc",
-  "status": "CANDIDATE_FAILURE_TEST",
-  "previous_release_id": "rel-20261213-114411-c0b7afcc",
+  "version": "1.0.0",
+  "release_id": "rel-20261213-114411-c0b7afcc",
+  "deployed_at": "2026-12-13T11:44:18Z",
+  "git_commit": "c0b7afcc",
+  "status": "STABLE",
+  "previous_release_id": "rel-20261213-113400-c120ba09",
   "hosting_mode": "github_pages"
 }
